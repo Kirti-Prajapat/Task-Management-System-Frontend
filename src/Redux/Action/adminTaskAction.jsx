@@ -5,7 +5,7 @@ import axios from "axios";
 
 const getAllTasks = () => async (dispatch) => {
   try {
-    const res = await axios.get("http://localhost:8801/task/api/all", {
+    const res = await axios.get("https://task-management-system-backend-pvw3.onrender.com/task/api/all", {
       headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }
     });
 

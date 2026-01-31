@@ -34,7 +34,7 @@ function Home() {
   useEffect(() => {
     const checkAdminExists = async () => {
       try {
-        const res = await fetch("http://localhost:8801/user/api/check-admin");
+        const res = await fetch("https://task-management-system-backend-pvw3.onrender.com/user/api/check-admin");
         const data = await res.json();
 
 

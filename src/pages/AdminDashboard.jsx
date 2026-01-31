@@ -40,7 +40,7 @@ function AdminDashboard() {
     try {
       const payload = { ...employeeForm, role: "employee" };
 
-      const res = await axios.post( "http://localhost:8801/user/api/create-employee",
+      const res = await axios.post( "https://task-management-system-backend-pvw3.onrender.com/user/api/create-employee",
         payload,
         {
           headers: { Authorization: `Bearer ${token}` },
@@ -70,7 +70,7 @@ function AdminDashboard() {
 
     // Fetch employees
     axios
-      .get("http://localhost:8801/user/api/getAllUser", {
+      .get("https://task-management-system-backend-pvw3.onrender.com/user/api/getAllUser", {
         headers: { Authorization: `Bearer ${token}` },
       })
       .then((res) =>
@@ -104,11 +104,11 @@ function AdminDashboard() {
     try {
       const res = isEditing
         ? await axios.put(
-            `http://localhost:8801/task/api/update/${form.id}`,
+            `https://task-management-system-backend-pvw3.onrender.com/task/api/update/${form.id}`,
             payload,
             { headers: { Authorization: `Bearer ${token}` } }
           )
-        : await axios.post("http://localhost:8801/task/api/create", payload, {
+        : await axios.post("https://task-management-system-backend-pvw3.onrender.com/task/api/create", payload, {
             headers: { Authorization: `Bearer ${token}` },
           });
 
@@ -140,7 +140,7 @@ function AdminDashboard() {
   // ---------------- Delete Task ----------------
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`http://localhost:8801/task/api/delete/${id}`, {
+      await axios.delete(`https://task-management-system-backend-pvw3.onrender.com/task/api/delete/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -169,7 +169,7 @@ function AdminDashboard() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-50 to-purple-100 p-6">
       {/* Header */}
-      <header className="flex justify-between items-center mb-6">
+      <header className="flex justify-between flex-col items-center mb-6 lg:flex-row md:flex-row">
         <h1 className="text-3xl font-bold text-indigo-700">Admin Dashboard</h1>
         <button
           onClick={() => {

@@ -5,7 +5,7 @@ import axios from "axios";
  export const getEmployeeTasks = () => async (dispatch) => {
   try {
     const res = await axios.get(
-      "http://localhost:8801/task/api/my-tasks",
+      "https://task-management-system-backend-pvw3.onrender.com/task/api/my-tasks",
       {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -29,7 +29,7 @@ import axios from "axios";
 export const updateTaskStatus = (id, status) => async (dispatch) => {
   try {
     const res = await axios.put(
-      `http://localhost:8801/task/api/update/${id}/status`,
+      `https://task-management-system-backend-pvw3.onrender.com/task/api/update/${id}/status`,
       { status },
       {
         headers: {
